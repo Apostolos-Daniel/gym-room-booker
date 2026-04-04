@@ -100,7 +100,7 @@ function StripeForm({
         className="mb-5"
       />
       {error && (
-        <div className="flex items-start gap-2 bg-red-50 border border-red-200 rounded-xl p-3 mb-4 text-sm text-red-600">
+        <div className="flex items-start gap-2 bg-red-950/40 border border-red-800 rounded-xl p-3 mb-4 text-sm text-red-400">
           <AlertCircle size={16} className="mt-0.5 flex-shrink-0" />
           {error}
         </div>
@@ -108,11 +108,11 @@ function StripeForm({
       <button
         type="submit"
         disabled={!stripe || processing}
-        className="w-full bg-[#4B2D83] text-white font-black py-4 rounded-xl hover:bg-[#3a2166] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-base"
+        className="w-full bg-[#FEF300] text-[#1E1E1C] font-black py-4 rounded-xl hover:bg-[#ccc200] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-base"
       >
         {processing ? (
           <>
-            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            <span className="w-4 h-4 border-2 border-[#1E1E1C]/30 border-t-[#1E1E1C] rounded-full animate-spin" />
             Processing…
           </>
         ) : (
@@ -122,7 +122,7 @@ function StripeForm({
           </>
         )}
       </button>
-      <p className="text-xs text-center text-gray-400 mt-2">
+      <p className="text-xs text-center text-[#666] mt-2">
         Secured by Stripe · 256-bit SSL encryption
       </p>
     </form>
@@ -190,7 +190,7 @@ function BankTransferForm({
   if (bankDetails) {
     return (
       <div className="space-y-4">
-        <div className="flex items-center gap-2 text-green-600 font-bold">
+        <div className="flex items-center gap-2 text-green-400 font-bold">
           <CheckCircle2 size={20} />
           Booking received! Please transfer payment:
         </div>
@@ -201,24 +201,24 @@ function BankTransferForm({
           { label: "Reference", value: bankDetails.reference, field: "ref" },
           { label: "Amount", value: `£${bankDetails.amount.toFixed(2)}`, field: "amt" },
         ].map(({ label, value, field }) => (
-          <div key={field} className="flex items-center justify-between bg-[#f8f7ff] rounded-xl px-4 py-3">
+          <div key={field} className="flex items-center justify-between bg-[#1E1E1C] rounded-xl px-4 py-3 border border-[#3a3a38]">
             <div>
-              <div className="text-xs text-gray-500">{label}</div>
-              <div className="font-bold text-[#1a1a2e] font-mono">{value}</div>
+              <div className="text-xs text-[#A6A8AB]">{label}</div>
+              <div className="font-bold text-white font-mono">{value}</div>
             </div>
             <button
               onClick={() => copyToClipboard(value, field)}
-              className="p-2 rounded-lg hover:bg-gray-200 transition-colors text-gray-400 hover:text-gray-700"
+              className="p-2 rounded-lg hover:bg-[#3a3a38] transition-colors text-[#666] hover:text-[#A6A8AB]"
             >
               {copied === field ? (
-                <CheckCircle2 size={16} className="text-green-500" />
+                <CheckCircle2 size={16} className="text-green-400" />
               ) : (
                 <Copy size={16} />
               )}
             </button>
           </div>
         ))}
-        <p className="text-xs text-gray-500 bg-amber-50 border border-amber-200 rounded-xl p-3">
+        <p className="text-xs text-amber-400 bg-amber-950/40 border border-amber-800 rounded-xl p-3">
           ⚠️ Your slot is reserved for 48 hours. Please complete payment to secure your booking.
         </p>
       </div>
@@ -227,8 +227,8 @@ function BankTransferForm({
 
   return (
     <form onSubmit={handleSubmit}>
-      <div className="bg-[#f8f7ff] rounded-xl p-4 mb-4 text-sm text-gray-600 space-y-1.5">
-        <p className="font-semibold text-[#4B2D83]">How it works:</p>
+      <div className="bg-[#1E1E1C] rounded-xl p-4 mb-4 text-sm text-[#A6A8AB] space-y-1.5 border border-[#3a3a38]">
+        <p className="font-semibold text-[#FEF300]">How it works:</p>
         <ol className="list-decimal list-inside space-y-1">
           <li>Click &quot;Reserve with Bank Transfer&quot;</li>
           <li>You&apos;ll receive bank account details</li>
@@ -237,7 +237,7 @@ function BankTransferForm({
         </ol>
       </div>
       {error && (
-        <div className="flex items-start gap-2 bg-red-50 border border-red-200 rounded-xl p-3 mb-4 text-sm text-red-600">
+        <div className="flex items-start gap-2 bg-red-950/40 border border-red-800 rounded-xl p-3 mb-4 text-sm text-red-400">
           <AlertCircle size={16} className="mt-0.5 flex-shrink-0" />
           {error}
         </div>
@@ -245,11 +245,11 @@ function BankTransferForm({
       <button
         type="submit"
         disabled={submitting}
-        className="w-full bg-[#4B2D83] text-white font-black py-4 rounded-xl hover:bg-[#3a2166] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-base"
+        className="w-full bg-[#FEF300] text-[#1E1E1C] font-black py-4 rounded-xl hover:bg-[#ccc200] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-base"
       >
         {submitting ? (
           <>
-            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            <span className="w-4 h-4 border-2 border-[#1E1E1C]/30 border-t-[#1E1E1C] rounded-full animate-spin" />
             Creating booking…
           </>
         ) : (
@@ -288,8 +288,8 @@ function PaymentPageInner() {
         <Navbar />
         <main className="flex-1 flex items-center justify-center py-20">
           <div className="text-center">
-            <p className="text-red-500 mb-4">Invalid booking parameters.</p>
-            <Link href="/book" className="text-[#4B2D83] underline">Start again</Link>
+            <p className="text-red-400 mb-4">Invalid booking parameters.</p>
+            <Link href="/book" className="text-[#FEF300] underline">Start again</Link>
           </div>
         </main>
         <Footer />
@@ -314,14 +314,14 @@ function PaymentPageInner() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 bg-[#f8f7ff] py-10">
+      <main className="flex-1 bg-[#1E1E1C] py-10">
         <div className="max-w-3xl mx-auto px-4">
           <BookingSteps currentStep={3} />
 
-          <h1 className="text-2xl md:text-3xl font-black text-[#1a1a2e] mb-2">
+          <h1 className="text-2xl md:text-3xl font-black text-white mb-2">
             Payment
           </h1>
-          <p className="text-gray-500 mb-8">
+          <p className="text-[#A6A8AB] mb-8">
             Choose how you&apos;d like to pay for your booking.
           </p>
 
@@ -329,8 +329,8 @@ function PaymentPageInner() {
             {/* Payment section */}
             <div className="md:col-span-2 space-y-5">
               {/* Method selector */}
-              <div className="bg-white rounded-2xl p-6 shadow-sm">
-                <h2 className="font-bold text-[#4B2D83] mb-4">Payment Method</h2>
+              <div className="bg-[#252524] rounded-2xl p-6 border border-[#3a3a38]">
+                <h2 className="font-bold text-[#FEF300] mb-4">Payment Method</h2>
                 <div className="grid grid-cols-2 gap-3">
                   {[
                     {
@@ -342,7 +342,7 @@ function PaymentPageInner() {
                     {
                       value: "bank_transfer" as const,
                       label: "Bank Transfer",
-                      icon: <Building2 size={20} className="text-[#4B2D83]" />,
+                      icon: <Building2 size={20} className="text-[#FEF300]" />,
                       desc: "Pay via BACS",
                     },
                   ].map(({ value, label, icon, desc }) => (
@@ -351,23 +351,23 @@ function PaymentPageInner() {
                       onClick={() => setPaymentMethod(value)}
                       className={`p-4 rounded-xl border-2 text-left transition-all ${
                         paymentMethod === value
-                          ? "border-[#4B2D83] bg-[#f0ecff]"
-                          : "border-gray-200 hover:border-[#4B2D83]/40"
+                          ? "border-[#FEF300] bg-[#2a2a1a]"
+                          : "border-[#3a3a38] hover:border-[#FEF300]/40"
                       }`}
                     >
                       <div className="flex items-center gap-2 mb-1">
                         {icon}
-                        <span className="font-bold text-sm">{label}</span>
+                        <span className="font-bold text-sm text-white">{label}</span>
                       </div>
-                      <div className="text-xs text-gray-500">{desc}</div>
+                      <div className="text-xs text-[#A6A8AB]">{desc}</div>
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Payment form */}
-              <div className="bg-white rounded-2xl p-6 shadow-sm">
-                <h2 className="font-bold text-[#4B2D83] mb-5">
+              <div className="bg-[#252524] rounded-2xl p-6 border border-[#3a3a38]">
+                <h2 className="font-bold text-[#FEF300] mb-5">
                   {paymentMethod === "stripe" ? "Card Details" : "Bank Transfer"}
                 </h2>
 
@@ -379,11 +379,12 @@ function PaymentPageInner() {
                       amount: Math.round(totalPrice * 100),
                       currency: "gbp",
                       appearance: {
-                        theme: "stripe",
+                        theme: "night",
                         variables: {
-                          colorPrimary: "#4B2D83",
-                          colorBackground: "#ffffff",
+                          colorPrimary: "#FEF300",
+                          colorBackground: "#252524",
                           borderRadius: "12px",
+                          colorText: "#FFFFFF",
                         },
                       },
                     }}
@@ -405,7 +406,7 @@ function PaymentPageInner() {
               <div>
                 <Link
                   href={`/book/details?room=${roomId}&start=${encodeURIComponent(startTime)}&end=${encodeURIComponent(endTime)}`}
-                  className="flex items-center gap-2 text-gray-500 hover:text-[#4B2D83] font-medium transition-colors"
+                  className="flex items-center gap-2 text-[#A6A8AB] hover:text-[#FEF300] font-medium transition-colors"
                 >
                   <ArrowLeft size={16} />
                   Back to details
@@ -415,32 +416,32 @@ function PaymentPageInner() {
 
             {/* Summary */}
             <div>
-              <div className="bg-white rounded-2xl p-5 shadow-sm sticky top-6">
-                <h3 className="font-black text-[#4B2D83] mb-4 text-sm">Order Summary</h3>
+              <div className="bg-[#252524] rounded-2xl p-5 border border-[#3a3a38] sticky top-6">
+                <h3 className="font-black text-[#FEF300] mb-4 text-sm">Order Summary</h3>
                 <div className="space-y-2.5 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-500">Room</span>
-                    <span className="font-semibold text-right ml-2">{room.name}</span>
+                    <span className="text-[#A6A8AB]">Room</span>
+                    <span className="font-semibold text-white text-right ml-2">{room.name}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-500">Date</span>
-                    <span className="font-semibold">
+                    <span className="text-[#A6A8AB]">Date</span>
+                    <span className="font-semibold text-white">
                       {format(startDate, "d MMM yyyy")}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-500">Time</span>
-                    <span className="font-semibold">
+                    <span className="text-[#A6A8AB]">Time</span>
+                    <span className="font-semibold text-white">
                       {format(startDate, "h:mm a")} – {format(endDate, "h:mm a")}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-500">Name</span>
-                    <span className="font-semibold text-right ml-2">{customerName}</span>
+                    <span className="text-[#A6A8AB]">Name</span>
+                    <span className="font-semibold text-white text-right ml-2">{customerName}</span>
                   </div>
-                  <div className="border-t pt-2.5 flex justify-between font-black text-base">
-                    <span>Total</span>
-                    <span className="text-[#4B2D83]">£{totalPrice.toFixed(2)}</span>
+                  <div className="border-t border-[#3a3a38] pt-2.5 flex justify-between font-black text-base">
+                    <span className="text-white">Total</span>
+                    <span className="text-[#FEF300]">£{totalPrice.toFixed(2)}</span>
                   </div>
                 </div>
               </div>

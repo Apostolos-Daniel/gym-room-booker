@@ -14,20 +14,20 @@ const DAYS_DISPLAY = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#1a1a2e] text-gray-300">
+    <footer className="bg-[#161614] text-[#A6A8AB]">
       <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
         {/* Brand */}
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-[#F5A623] flex items-center justify-center flex-shrink-0">
-              <span className="text-[#1a1a2e] font-black text-lg">W</span>
+            <div className="w-10 h-10 rounded-full bg-[#FEF300] flex items-center justify-center flex-shrink-0">
+              <span className="text-[#1E1E1C] font-black text-lg">W</span>
             </div>
             <div>
               <div className="text-white font-black text-lg tracking-wide">WILDCATS ARENA</div>
-              <div className="text-[#F5A623] text-xs tracking-widest">NOTTINGHAM</div>
+              <div className="text-[#A6A8AB] text-xs tracking-widest">NOTTINGHAM</div>
             </div>
           </div>
-          <p className="text-sm text-gray-400 leading-relaxed">
+          <p className="text-sm text-[#666] leading-relaxed">
             Nottingham&apos;s premier multi-sport facility. Book your room online and train on your schedule.
           </p>
         </div>
@@ -37,24 +37,24 @@ export default function Footer() {
           <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact Us</h3>
           <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-2.5">
-              <MapPin size={15} className="text-[#F5A623] mt-0.5 flex-shrink-0" />
+              <MapPin size={15} className="text-[#FEF300] mt-0.5 flex-shrink-0" />
               <span>{VENUE_INFO.address}</span>
             </li>
             <li>
               <a
                 href={`tel:${VENUE_INFO.phone}`}
-                className="flex items-center gap-2.5 hover:text-[#F5A623] transition-colors"
+                className="flex items-center gap-2.5 hover:text-[#FEF300] transition-colors"
               >
-                <Phone size={15} className="text-[#F5A623] flex-shrink-0" />
+                <Phone size={15} className="text-[#FEF300] flex-shrink-0" />
                 {VENUE_INFO.phone}
               </a>
             </li>
             <li>
               <a
                 href={`mailto:${VENUE_INFO.email}`}
-                className="flex items-center gap-2.5 hover:text-[#F5A623] transition-colors"
+                className="flex items-center gap-2.5 hover:text-[#FEF300] transition-colors"
               >
-                <Mail size={15} className="text-[#F5A623] flex-shrink-0" />
+                <Mail size={15} className="text-[#FEF300] flex-shrink-0" />
                 {VENUE_INFO.email}
               </a>
             </li>
@@ -64,7 +64,7 @@ export default function Footer() {
         {/* Opening hours */}
         <div>
           <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-4 flex items-center gap-2">
-            <Clock size={14} className="text-[#F5A623]" />
+            <Clock size={14} className="text-[#FEF300]" />
             Opening Hours
           </h3>
           <ul className="space-y-1 text-sm">
@@ -72,8 +72,8 @@ export default function Footer() {
               const hours = OPENING_HOURS[key];
               return (
                 <li key={key} className="flex justify-between gap-4">
-                  <span className="text-gray-400">{label}</span>
-                  <span className="text-gray-200">
+                  <span className="text-[#666]">{label}</span>
+                  <span className="text-[#A6A8AB]">
                     {hours.open} – {hours.close}
                   </span>
                 </li>
@@ -84,11 +84,11 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-2 text-xs text-gray-500">
+        <div className="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-2 text-xs text-[#555]">
           <span>© {new Date().getFullYear()} Wildcats Arena Nottingham. All rights reserved.</span>
           <div className="flex gap-4">
-            <Link href="/privacy" className="hover:text-[#F5A623] transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[#F5A623] transition-colors">Terms</Link>
+            <Link href="/privacy" className="hover:text-[#FEF300] transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#FEF300] transition-colors">Terms</Link>
           </div>
         </div>
       </div>

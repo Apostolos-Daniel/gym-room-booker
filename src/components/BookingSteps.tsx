@@ -30,17 +30,17 @@ export default function BookingSteps({ currentStep }: Props) {
                 <div
                   className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all
                     ${isCompleted ? "bg-green-500 text-white" : ""}
-                    ${isActive ? "bg-[#F5A623] text-[#1a1a2e] shadow-lg shadow-yellow-400/30" : ""}
-                    ${!isCompleted && !isActive ? "bg-gray-200 text-gray-500" : ""}
+                    ${isActive ? "bg-[#FEF300] text-[#1E1E1C] shadow-lg shadow-[#FEF300]/30" : ""}
+                    ${!isCompleted && !isActive ? "bg-[#3a3a38] text-[#A6A8AB]" : ""}
                   `}
                 >
                   {isCompleted ? <Check size={16} /> : step.number}
                 </div>
                 <span
                   className={`mt-1.5 text-xs font-medium text-center hidden sm:block
-                    ${isActive ? "text-[#4B2D83]" : ""}
-                    ${isCompleted ? "text-green-600" : ""}
-                    ${!isCompleted && !isActive ? "text-gray-400" : ""}
+                    ${isActive ? "text-[#FEF300]" : ""}
+                    ${isCompleted ? "text-green-400" : ""}
+                    ${!isCompleted && !isActive ? "text-[#A6A8AB]" : ""}
                   `}
                 >
                   {step.label}
@@ -50,7 +50,7 @@ export default function BookingSteps({ currentStep }: Props) {
               {index < STEPS.length - 1 && (
                 <div
                   className={`h-1 flex-1 mx-1 rounded transition-all
-                    ${currentStep > step.number ? "bg-green-400" : "bg-gray-200"}
+                    ${currentStep > step.number ? "bg-green-400" : "bg-[#3a3a38]"}
                   `}
                 />
               )}
