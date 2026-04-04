@@ -9,18 +9,18 @@ type Props = {
 
 export default function RoomCard({ room, showBookButton = true }: Props) {
   return (
-    <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col">
+    <div className="bg-[#252524] rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:shadow-[#FEF300]/10 transition-all duration-300 hover:-translate-y-1 flex flex-col border border-[#3a3a38]">
       {/* Image placeholder with gradient */}
-      <div className="h-48 bg-gradient-to-br from-[#4B2D83] to-[#1a1a2e] relative overflow-hidden flex items-end p-4">
-        <div className="absolute inset-0 opacity-20"
+      <div className="h-48 bg-gradient-to-br from-[#1E1E1C] to-[#252524] relative overflow-hidden flex items-end p-4">
+        <div className="absolute inset-0 opacity-15"
           style={{
-            backgroundImage: "repeating-linear-gradient(45deg, #F5A623 0, #F5A623 1px, transparent 0, transparent 50%)",
+            backgroundImage: "repeating-linear-gradient(45deg, #FEF300 0, #FEF300 1px, transparent 0, transparent 50%)",
             backgroundSize: "20px 20px",
           }}
         />
         <div className="relative z-10">
           <h3 className="text-white font-black text-xl leading-tight">{room.name}</h3>
-          <div className="flex items-center gap-3 mt-1 text-gray-300 text-sm">
+          <div className="flex items-center gap-3 mt-1 text-[#A6A8AB] text-sm">
             <span className="flex items-center gap-1">
               <Users size={13} />
               Up to {room.capacity}
@@ -34,13 +34,13 @@ export default function RoomCard({ room, showBookButton = true }: Props) {
       </div>
 
       <div className="p-5 flex flex-col flex-1">
-        <p className="text-gray-600 text-sm leading-relaxed mb-4">{room.description}</p>
+        <p className="text-[#A6A8AB] text-sm leading-relaxed mb-4">{room.description}</p>
 
         {/* Features */}
         <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5 mb-5 flex-1">
           {room.features.map((feature) => (
-            <li key={feature} className="flex items-center gap-1.5 text-xs text-gray-500">
-              <Check size={12} className="text-[#4B2D83] flex-shrink-0" />
+            <li key={feature} className="flex items-center gap-1.5 text-xs text-[#888]">
+              <Check size={12} className="text-[#FEF300] flex-shrink-0" />
               {feature}
             </li>
           ))}
@@ -48,17 +48,17 @@ export default function RoomCard({ room, showBookButton = true }: Props) {
 
         {/* Price badge */}
         <div className="flex items-center justify-between mb-4">
-          <span className="bg-[#f8f7ff] border border-[#4B2D83]/20 rounded-lg px-3 py-1.5 text-sm">
-            <span className="text-[#4B2D83] font-black text-lg">£{room.pricePerHour}</span>
-            <span className="text-gray-500"> / hour</span>
+          <span className="bg-[#1E1E1C] border border-[#3a3a38] rounded-lg px-3 py-1.5 text-sm">
+            <span className="text-[#FEF300] font-black text-lg">£{room.pricePerHour}</span>
+            <span className="text-[#A6A8AB]"> / hour</span>
           </span>
-          <span className="text-xs text-gray-400">{room.capacity} person max</span>
+          <span className="text-xs text-[#666]">{room.capacity} person max</span>
         </div>
 
         {showBookButton && (
           <Link
             href={`/book?room=${room.id}`}
-            className="block bg-[#4B2D83] text-white font-bold text-center py-3 rounded-xl hover:bg-[#3a2166] transition-colors"
+            className="block bg-[#FEF300] text-[#1E1E1C] font-bold text-center py-3 rounded-xl hover:bg-[#ccc200] transition-colors"
           >
             Book This Room →
           </Link>

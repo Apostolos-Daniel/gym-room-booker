@@ -85,14 +85,14 @@ function BookingPageInner() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 bg-[#f8f7ff] py-10">
+      <main className="flex-1 bg-[#1E1E1C] py-10">
         <div className="max-w-5xl mx-auto px-4">
           <BookingSteps currentStep={1} />
 
-          <h1 className="text-2xl md:text-3xl font-black text-[#1a1a2e] mb-2">
+          <h1 className="text-2xl md:text-3xl font-black text-white mb-2">
             Select a Room & Time
           </h1>
-          <p className="text-gray-500 mb-8">
+          <p className="text-[#A6A8AB] mb-8">
             Choose your room, date, and start time.
           </p>
 
@@ -100,9 +100,9 @@ function BookingPageInner() {
             {/* Left column */}
             <div className="lg:col-span-2 space-y-6">
               {/* Step 1: Room selection */}
-              <div className="bg-white rounded-2xl p-6 shadow-sm">
-                <h2 className="font-bold text-[#4B2D83] mb-4 flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-[#4B2D83] text-white text-xs flex items-center justify-center font-bold">
+              <div className="bg-[#252524] rounded-2xl p-6 border border-[#3a3a38]">
+                <h2 className="font-bold text-[#FEF300] mb-4 flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-full bg-[#FEF300] text-[#1E1E1C] text-xs flex items-center justify-center font-bold">
                     1
                   </span>
                   Choose a Room
@@ -117,12 +117,12 @@ function BookingPageInner() {
                       }}
                       className={`text-left p-4 rounded-xl border-2 transition-all ${
                         selectedRoomId === room.id
-                          ? "border-[#4B2D83] bg-[#f0ecff]"
-                          : "border-gray-200 hover:border-[#4B2D83]/40 hover:bg-gray-50"
+                          ? "border-[#FEF300] bg-[#2a2a1a]"
+                          : "border-[#3a3a38] hover:border-[#FEF300]/40 hover:bg-[#2a2a28]"
                       }`}
                     >
-                      <div className="font-bold text-sm text-[#1a1a2e]">{room.name}</div>
-                      <div className="text-xs text-gray-500 mt-0.5">
+                      <div className="font-bold text-sm text-white">{room.name}</div>
+                      <div className="text-xs text-[#A6A8AB] mt-0.5">
                         Up to {room.capacity} people · £{room.pricePerHour}/hr
                       </div>
                     </button>
@@ -131,9 +131,9 @@ function BookingPageInner() {
               </div>
 
               {/* Step 2: Date selection */}
-              <div className="bg-white rounded-2xl p-6 shadow-sm">
-                <h2 className="font-bold text-[#4B2D83] mb-4 flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-[#4B2D83] text-white text-xs flex items-center justify-center font-bold">
+              <div className="bg-[#252524] rounded-2xl p-6 border border-[#3a3a38]">
+                <h2 className="font-bold text-[#FEF300] mb-4 flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-full bg-[#FEF300] text-[#1E1E1C] text-xs flex items-center justify-center font-bold">
                     2
                   </span>
                   Choose a Date
@@ -148,21 +148,21 @@ function BookingPageInner() {
               </div>
 
               {/* Step 3: Time slot */}
-              <div className="bg-white rounded-2xl p-6 shadow-sm">
-                <h2 className="font-bold text-[#4B2D83] mb-4 flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-[#4B2D83] text-white text-xs flex items-center justify-center font-bold">
+              <div className="bg-[#252524] rounded-2xl p-6 border border-[#3a3a38]">
+                <h2 className="font-bold text-[#FEF300] mb-4 flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-full bg-[#FEF300] text-[#1E1E1C] text-xs flex items-center justify-center font-bold">
                     3
                   </span>
                   Choose a Start Time
                 </h2>
 
                 {!selectedRoomId || !selectedDate ? (
-                  <div className="flex items-center gap-2 text-sm text-gray-400 py-4">
+                  <div className="flex items-center gap-2 text-sm text-[#A6A8AB] py-4">
                     <Info size={16} />
                     Select a room and date to see available times.
                   </div>
                 ) : slotsError ? (
-                  <div className="text-red-500 text-sm">{slotsError}</div>
+                  <div className="text-red-400 text-sm">{slotsError}</div>
                 ) : (
                   <TimeSlotGrid
                     slots={slots}
@@ -175,9 +175,9 @@ function BookingPageInner() {
 
               {/* Step 4: Duration */}
               {selectedSlot && (
-                <div className="bg-white rounded-2xl p-6 shadow-sm">
-                  <h2 className="font-bold text-[#4B2D83] mb-4 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-[#4B2D83] text-white text-xs flex items-center justify-center font-bold">
+                <div className="bg-[#252524] rounded-2xl p-6 border border-[#3a3a38]">
+                  <h2 className="font-bold text-[#FEF300] mb-4 flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-full bg-[#FEF300] text-[#1E1E1C] text-xs flex items-center justify-center font-bold">
                       4
                     </span>
                     Duration
@@ -203,10 +203,10 @@ function BookingPageInner() {
                           className={`px-5 py-3 rounded-xl border-2 font-bold text-sm transition-all
                             ${
                               durationHours === hours && available
-                                ? "border-[#4B2D83] bg-[#4B2D83] text-white"
+                                ? "border-[#FEF300] bg-[#FEF300] text-[#1E1E1C]"
                                 : available
-                                ? "border-gray-200 hover:border-[#4B2D83] hover:bg-[#f0ecff]"
-                                : "border-gray-100 text-gray-300 cursor-not-allowed"
+                                ? "border-[#3a3a38] text-white hover:border-[#FEF300] hover:bg-[#2a2a1a]"
+                                : "border-[#2a2a28] text-[#444] cursor-not-allowed"
                             }
                           `}
                         >
@@ -221,7 +221,7 @@ function BookingPageInner() {
                     })}
                   </div>
                   {endSlot === null && selectedSlot && (
-                    <p className="text-amber-600 text-xs mt-2 flex items-center gap-1">
+                    <p className="text-amber-400 text-xs mt-2 flex items-center gap-1">
                       <Info size={12} />
                       Not enough consecutive slots available. Try a shorter duration.
                     </p>
@@ -232,43 +232,43 @@ function BookingPageInner() {
 
             {/* Right: Booking summary */}
             <div>
-              <div className="bg-white rounded-2xl p-6 shadow-sm sticky top-6">
-                <h3 className="font-black text-[#4B2D83] mb-4">Booking Summary</h3>
+              <div className="bg-[#252524] rounded-2xl p-6 border border-[#3a3a38] sticky top-6">
+                <h3 className="font-black text-[#FEF300] mb-4">Booking Summary</h3>
 
                 {!canProceed ? (
-                  <p className="text-gray-400 text-sm">
+                  <p className="text-[#A6A8AB] text-sm">
                     Complete the selections above to see your summary.
                   </p>
                 ) : (
                   <>
                     <div className="space-y-3 text-sm mb-6">
                       <div className="flex justify-between">
-                        <span className="text-gray-500">Room</span>
-                        <span className="font-semibold">{selectedRoom?.name}</span>
+                        <span className="text-[#A6A8AB]">Room</span>
+                        <span className="font-semibold text-white">{selectedRoom?.name}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-500">Date</span>
-                        <span className="font-semibold">
+                        <span className="text-[#A6A8AB]">Date</span>
+                        <span className="font-semibold text-white">
                           {selectedDate && format(selectedDate, "d MMM yyyy")}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-500">Time</span>
-                        <span className="font-semibold">
+                        <span className="text-[#A6A8AB]">Time</span>
+                        <span className="font-semibold text-white">
                           {selectedSlot && format(new Date(selectedSlot.startTime), "h:mm a")}
                           {" – "}
                           {endSlot && format(new Date(endSlot.endTime), "h:mm a")}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-500">Duration</span>
-                        <span className="font-semibold">
+                        <span className="text-[#A6A8AB]">Duration</span>
+                        <span className="font-semibold text-white">
                           {durationHours} hour{durationHours !== 1 ? "s" : ""}
                         </span>
                       </div>
-                      <div className="border-t pt-3 flex justify-between text-base font-black">
-                        <span>Total</span>
-                        <span className="text-[#4B2D83]">
+                      <div className="border-t border-[#3a3a38] pt-3 flex justify-between text-base font-black">
+                        <span className="text-white">Total</span>
+                        <span className="text-[#FEF300]">
                           £{selectedRoom ? (selectedRoom.pricePerHour * durationHours).toFixed(2) : "0.00"}
                         </span>
                       </div>
@@ -276,7 +276,7 @@ function BookingPageInner() {
 
                     <button
                       onClick={handleProceed}
-                      className="w-full bg-[#F5A623] text-[#1a1a2e] font-black py-3.5 rounded-xl hover:bg-[#d4891a] transition-all flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:shadow-lg"
+                      className="w-full bg-[#FEF300] text-[#1E1E1C] font-black py-3.5 rounded-xl hover:bg-[#ccc200] transition-all flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#FEF300]/20"
                     >
                       Continue
                       <ArrowRight size={18} />
@@ -286,8 +286,8 @@ function BookingPageInner() {
 
                 {/* Mini room info */}
                 {selectedRoom && (
-                  <div className="mt-4 pt-4 border-t text-xs text-gray-400 space-y-1">
-                    <div className="font-semibold text-gray-600">{selectedRoom.name}</div>
+                  <div className="mt-4 pt-4 border-t border-[#3a3a38] text-xs text-[#666] space-y-1">
+                    <div className="font-semibold text-[#A6A8AB]">{selectedRoom.name}</div>
                     <div>Capacity: up to {selectedRoom.capacity} people</div>
                   </div>
                 )}

@@ -20,15 +20,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-[#f8f7ff] text-[#1a1a2e]">
+      <body className="min-h-full flex flex-col bg-[#1E1E1C] text-white">
         {children}
         <Toaster
           position="top-right"
           toastOptions={{
             style: {
-              background: "#4B2D83",
+              background: "#252524",
               color: "#fff",
-              borderLeft: "4px solid #F5A623",
+              borderLeft: "4px solid #FEF300",
             },
           }}
         />

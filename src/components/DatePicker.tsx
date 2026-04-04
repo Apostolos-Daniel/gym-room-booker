@@ -47,23 +47,23 @@ export default function DatePicker({ selectedDate, onSelect }: Props) {
   const canGoForward = isBefore(startOfMonth(viewMonth), startOfMonth(maxDate));
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 select-none">
+    <div className="bg-[#1E1E1C] rounded-2xl border border-[#3a3a38] p-4 select-none">
       {/* Month header */}
       <div className="flex items-center justify-between mb-4">
         <button
           onClick={() => setViewMonth(subMonths(viewMonth, 1))}
           disabled={!canGoBack}
-          className="p-1.5 rounded-lg hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="p-1.5 rounded-lg hover:bg-[#3a3a38] disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-[#A6A8AB]"
         >
           <ChevronLeft size={18} />
         </button>
-        <span className="font-bold text-[#4B2D83]">
+        <span className="font-bold text-[#FEF300]">
           {format(viewMonth, "MMMM yyyy")}
         </span>
         <button
           onClick={() => setViewMonth(addMonths(viewMonth, 1))}
           disabled={!canGoForward}
-          className="p-1.5 rounded-lg hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="p-1.5 rounded-lg hover:bg-[#3a3a38] disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-[#A6A8AB]"
         >
           <ChevronRight size={18} />
         </button>
@@ -72,7 +72,7 @@ export default function DatePicker({ selectedDate, onSelect }: Props) {
       {/* Day labels */}
       <div className="grid grid-cols-7 mb-1">
         {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
-          <div key={d} className="text-center text-xs font-semibold text-gray-400 py-1">
+          <div key={d} className="text-center text-xs font-semibold text-[#666] py-1">
             {d}
           </div>
         ))}
@@ -98,10 +98,10 @@ export default function DatePicker({ selectedDate, onSelect }: Props) {
               disabled={isDisabled}
               className={`
                 aspect-square rounded-lg text-sm font-medium transition-all
-                ${isSelected ? "bg-[#4B2D83] text-white shadow-md" : ""}
-                ${isToday && !isSelected ? "border-2 border-[#F5A623] text-[#4B2D83] font-bold" : ""}
-                ${!isDisabled && !isSelected ? "hover:bg-[#f0ecff] hover:text-[#4B2D83] cursor-pointer" : ""}
-                ${isDisabled ? "text-gray-300 cursor-not-allowed" : ""}
+                ${isSelected ? "bg-[#FEF300] text-[#1E1E1C] shadow-md font-bold" : ""}
+                ${isToday && !isSelected ? "border-2 border-[#FEF300] text-[#FEF300] font-bold" : ""}
+                ${!isDisabled && !isSelected ? "hover:bg-[#2a2a1a] hover:text-[#FEF300] cursor-pointer text-white" : ""}
+                ${isDisabled ? "text-[#444] cursor-not-allowed" : ""}
                 ${!isSameMonth(day, viewMonth) ? "opacity-30" : ""}
               `}
             >
@@ -111,13 +111,13 @@ export default function DatePicker({ selectedDate, onSelect }: Props) {
         })}
       </div>
 
-      <div className="mt-3 flex items-center justify-center gap-4 text-xs text-gray-400">
+      <div className="mt-3 flex items-center justify-center gap-4 text-xs text-[#666]">
         <span className="flex items-center gap-1">
-          <span className="w-3 h-3 rounded border-2 border-[#F5A623] inline-block" />
+          <span className="w-3 h-3 rounded border-2 border-[#FEF300] inline-block" />
           Today
         </span>
         <span className="flex items-center gap-1">
-          <span className="w-3 h-3 rounded bg-[#4B2D83] inline-block" />
+          <span className="w-3 h-3 rounded bg-[#FEF300] inline-block" />
           Selected
         </span>
       </div>
