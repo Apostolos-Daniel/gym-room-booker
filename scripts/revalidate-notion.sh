@@ -25,11 +25,11 @@ fi
 
 echo "Revalidating Notion cache at $SITE_URL ..."
 
-RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$SITE_URL/api/revalidate" \
+BODY_FILE=$(mktemp)
+HTTP_CODE=$(curl -s -o "$BODY_FILE" -w "%{http_code}" -X POST "$SITE_URL/api/revalidate" \
   -H "x-revalidate-secret: $SECRET")
-
-HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
-BODY=$(echo "$RESPONSE" | sed '$d')
+BODY=$(cat "$BODY_FILE")
+rm -f "$BODY_FILE"
 
 if [[ "$HTTP_CODE" == "200" ]]; then
   echo "Done. $BODY"
