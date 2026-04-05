@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAvailableSlots } from "@/lib/google-calendar";
-import { ROOMS } from "@/lib/constants";
+import { getRooms, getOpeningHours } from "@/lib/notion";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -30,23 +30,25 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  const [rooms, openingHours] = await Promise.all([getRooms(), getOpeningHours()]);
+
   // Validate room if provided
-  if (roomId && !ROOMS.find((r) => r.id === roomId)) {
+  if (roomId && !rooms.find((r) => r.id === roomId)) {
     return NextResponse.json({ error: "Unknown room" }, { status: 400 });
   }
 
   try {
     if (roomId) {
-      const slots = await getAvailableSlots(date, roomId);
+      const slots = await getAvailableSlots(date, roomId, openingHours);
       return NextResponse.json({ date, roomId, slots });
     }
 
     // Return availability for all rooms
     const allRoomsAvailability = await Promise.all(
-      ROOMS.map(async (room) => ({
+      rooms.map(async (room) => ({
         roomId: room.id,
         roomName: room.name,
-        slots: await getAvailableSlots(date, room.id),
+        slots: await getAvailableSlots(date, room.id, openingHours),
       }))
     );
 

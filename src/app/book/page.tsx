@@ -10,16 +10,19 @@ import BookingSteps from "@/components/BookingSteps";
 import DatePicker from "@/components/DatePicker";
 import TimeSlotGrid from "@/components/TimeSlotGrid";
 import RoomCard from "@/components/RoomCard";
-import { ROOMS, ROOM_MAP, BOOKING_DURATIONS } from "@/lib/constants";
-import { TimeSlot } from "@/lib/types";
+import { BOOKING_DURATIONS } from "@/lib/constants";
+import { getRooms } from "@/lib/notion";
+import { Room, TimeSlot } from "@/lib/types";
 
-function BookingPageInner() {
+function BookingPageInner({ rooms }: { rooms: Room[] }) {
+  const roomMap = Object.fromEntries(rooms.map((r) => [r.id, r]));
+
   const searchParams = useSearchParams();
   const router = useRouter();
 
   const preselectedRoomId = searchParams.get("room") ?? "";
   const [selectedRoomId, setSelectedRoomId] = useState(
-    ROOM_MAP[preselectedRoomId] ? preselectedRoomId : ""
+    roomMap[preselectedRoomId] ? preselectedRoomId : ""
   );
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null);
@@ -80,7 +83,7 @@ function BookingPageInner() {
     router.push(`/book/details?${params.toString()}`);
   }
 
-  const selectedRoom = ROOM_MAP[selectedRoomId];
+  const selectedRoom = roomMap[selectedRoomId];
 
   return (
     <>
@@ -108,7 +111,7 @@ function BookingPageInner() {
                   Choose a Room
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {ROOMS.map((room) => (
+                  {rooms.map((room) => (
                     <button
                       key={room.id}
                       onClick={() => {
@@ -301,10 +304,11 @@ function BookingPageInner() {
   );
 }
 
-export default function BookPage() {
+export default async function BookPage() {
+  const rooms = await getRooms();
   return (
     <Suspense>
-      <BookingPageInner />
+      <BookingPageInner rooms={rooms} />
     </Suspense>
   );
 }

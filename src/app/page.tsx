@@ -3,7 +3,8 @@ import { ArrowRight, Star, Shield, Clock, Users, ChevronRight, MapPin, CreditCar
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RoomCard from "@/components/RoomCard";
-import { ROOMS, VENUE_INFO, OPENING_HOURS } from "@/lib/constants";
+import { VENUE_INFO } from "@/lib/constants";
+import { getRooms, getOpeningHours } from "@/lib/notion";
 
 const DAYS_DISPLAY = [
   { key: "monday", label: "Monday" },
@@ -15,7 +16,9 @@ const DAYS_DISPLAY = [
   { key: "sunday", label: "Sunday" },
 ] as const;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [rooms, openingHours] = await Promise.all([getRooms(), getOpeningHours()]);
+
   return (
     <>
       <Navbar />
@@ -65,7 +68,7 @@ export default function HomePage() {
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-3xl mx-auto">
               {[
-                { label: "Rooms Available", value: `${ROOMS.length}` },
+                { label: "Rooms Available", value: `${rooms.length}` },
                 { label: "From per hour", value: "£25" },
                 { label: "Days per week", value: "7" },
                 { label: "Booking time", value: "<2 min" },
@@ -131,7 +134,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {ROOMS.map((room) => (
+              {rooms.map((room) => (
                 <RoomCard key={room.id} room={room} />
               ))}
             </div>
@@ -149,7 +152,7 @@ export default function HomePage() {
               <p className="text-[#A6A8AB]">No hidden fees. Pay only for the time you use.</p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-              {ROOMS.map((room) => (
+              {rooms.map((room) => (
                 <div
                   key={room.id}
                   className="border-2 border-[#3a3a38] rounded-2xl p-6 text-center hover:border-[#FEF300] hover:shadow-lg hover:shadow-[#FEF300]/10 transition-all bg-[#252524]"
@@ -200,7 +203,7 @@ export default function HomePage() {
               </h2>
               <div className="space-y-2">
                 {DAYS_DISPLAY.map(({ key, label }) => {
-                  const hours = OPENING_HOURS[key];
+                  const hours = openingHours[key];
                   const isWeekend = key === "saturday" || key === "sunday";
                   return (
                     <div

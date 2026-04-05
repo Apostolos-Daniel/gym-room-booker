@@ -1,6 +1,7 @@
 import { google } from "googleapis";
 import { format, addHours, parseISO, startOfDay, endOfDay } from "date-fns";
 import { OPENING_HOURS, ROOM_MAP, SLOT_DURATION_HOURS } from "./constants";
+import type { OpeningHoursMap } from "./notion";
 import { BookingDetails, TimeSlot } from "./types";
 
 const DAYS = [
@@ -43,10 +44,10 @@ function getCalendarId(): string {
  * Generates all possible time slots for a given date and room,
  * based on opening hours and slot duration.
  */
-function generateSlots(date: string, roomId: string): TimeSlot[] {
+function generateSlots(date: string, roomId: string, openingHours: OpeningHoursMap = OPENING_HOURS): TimeSlot[] {
   const dayIndex = new Date(date + "T12:00:00").getDay();
   const dayName = DAYS[dayIndex];
-  const hours = OPENING_HOURS[dayName];
+  const hours = openingHours[dayName];
 
   if (!hours) return [];
 
@@ -123,9 +124,10 @@ async function getBookedSlots(
  */
 export async function getAvailableSlots(
   date: string,
-  roomId: string
+  roomId: string,
+  openingHours: OpeningHoursMap = OPENING_HOURS
 ): Promise<TimeSlot[]> {
-  const allSlots = generateSlots(date, roomId);
+  const allSlots = generateSlots(date, roomId, openingHours);
   if (allSlots.length === 0) return [];
 
   const bookedSlots = await getBookedSlots(date, roomId);
