@@ -9,6 +9,6 @@ export const config = {
      * - /_next/* (Next.js internals)
      * - /favicon.ico, /robots.txt, public assets
      */
-    "/((?!auth|api/auth|_next/static|_next/image|favicon\\.ico|robots\\.txt).*)",
+    "/((?!auth|api/auth|api/revalidate|_next/static|_next/image|favicon\\.ico|robots\\.txt).*)",
   ],
 };
