@@ -24,16 +24,6 @@ if [[ -z "$SECRET" ]]; then
 fi
 
 echo "Revalidating Notion cache at $SITE_URL ..."
-
-BODY_FILE=$(mktemp)
-HTTP_CODE=$(curl -s -o "$BODY_FILE" -w "%{http_code}" -X POST "$SITE_URL/api/revalidate" \
-  -H "x-revalidate-secret: $SECRET")
-BODY=$(cat "$BODY_FILE")
-rm -f "$BODY_FILE"
-
-if [[ "$HTTP_CODE" == "200" ]]; then
-  echo "Done. $BODY"
-else
-  echo "Failed (HTTP $HTTP_CODE): $BODY" >&2
-  exit 1
-fi
+curl -f -X POST "$SITE_URL/api/revalidate" -H "x-revalidate-secret: $SECRET"
+echo ""
+echo "Done."
